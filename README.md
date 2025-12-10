@@ -4,7 +4,7 @@
 >
 > Type _"next Friday"_, press ↵, go live your life.
 
-The humble date‑picker hasn't evolved much since jQuery UI. We still poke at tiny arrows to escape the current month like frantic Minesweeper players. This natural language date picker fixes that: it lets your users speak calendar‑ese in plain English, while still giving them a pretty calendar to fall back on.
+The humble date‑picker hasn't evolved much since jQuery UI. We still poke at tiny arrows to escape the current month like frantic Minesweeper players. This natural language date picker fixes that: it lets your users speak calendar‑ese in plain English (or Spanish!), while still giving them a pretty calendar to fall back on.
 
 _(It's basically the child of **shadcn/ui** components and **chrono‑node**'s time‑travel super‑powers.)_
 
@@ -93,11 +93,12 @@ Place **`nl-date-picker.tsx`** in your components directory (we use `components/
 
 ## Props
 
-| Prop                                                       | Type                    | Default | Description                 |
-| ---------------------------------------------------------- | ----------------------- | ------- | --------------------------- |
-| `value`                                                    | `Date \| undefined`     | —       | Controlled value            |
-| `onChange`                                                 | `(date?: Date) => void` | —       | Callback fired on selection |
-| \*…plus any props from the underlying shadcn **Popover\*** | —                       | —       | Pass‑through props          |
+| Prop                                                       | Type                    | Default | Description                          |
+| ---------------------------------------------------------- | ----------------------- | ------- | ------------------------------------ |
+| `value`                                                    | `Date \| undefined`     | —       | Controlled value                     |
+| `onChange`                                                 | `(date?: Date) => void` | —       | Callback fired on selection          |
+| `locale`                                                   | `"en" \| "es"`          | `"en"`  | Language for UI and date parsing     |
+| \*…plus any props from the underlying shadcn **Popover\*** | —                       | —       | Pass‑through props                   |
 
 _(Need something else? PRs welcome – or just fork and hack away.)_
 
@@ -106,15 +107,24 @@ _(Need something else? PRs welcome – or just fork and hack away.)_
 ## Customising ✨
 
 - **Styling** – It's Tailwind all the way down. Tweak classes right in the file or wrap the component.
-- **Locales** – Swap `date-fns/format` for `formatInTimeZone` or your i18n flavour.
+- **Locales** – Use the `locale` prop to switch languages. Currently supports `"en"` (English) and `"es"` (Spanish).
 - **Parsing** – `chrono-node` already understands _"next Thursday at 6 pm CET"_. Extend its grammar if your users speak in riddles.
 - **Natural Language** - Some examples that work out of the box:
+
+  **English (`locale="en"`):**
   - "next Friday"
   - "in 2 weeks"
   - "tomorrow at 3pm"
   - "next month"
   - "+3 months"
   - "2024-03-15"
+
+  **Spanish (`locale="es"`):**
+  - "próximo viernes"
+  - "en 2 semanas"
+  - "mañana a las 3pm"
+  - "el mes que viene"
+  - "15 de marzo de 2024"
 
 ---
 
